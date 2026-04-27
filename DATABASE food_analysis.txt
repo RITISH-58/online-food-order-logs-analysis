@@ -1,0 +1,68 @@
+CREATE DATABASE food_analysis;
+USE food_analysis;
+
+CREATE EXTERNAL TABLE food_orders (
+    category STRING,
+    item_name STRING,
+    order_id INT,
+    order_month STRING,
+    quantity INT,
+    year INT
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+STORED AS TEXTFILE
+LOCATION '/user/hadoop/food_orders_data';
+
+
+SELECT * FROM food_orders;SELECT item_name, SUM(quantity) AS total_orders
+FROM food_orders
+GROUP BY item_name
+ORDER BY total_orders DESC;
+
+
+SELECT item_name, year, SUM(quantity) AS total
+FROM food_orders
+GROUP BY item_name, year
+ORDER BY year;
+
+
+SELECT category, SUM(quantity) AS total
+FROM food_orders
+GROUP BY category;
+
+
+
+
+DROP TABLE food_orders;
+
+
+
+CREATE EXTERNAL TABLE food_orders (
+    category STRING,
+    item_name STRING,
+    order_id INT,
+    order_month STRING,
+    quantity INT,
+    year INT
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+STORED AS TEXTFILE
+LOCATION '/user/hadoop/food_orders_data';
+
+
+top items
+SELECT item_name, SUM(quantity) AS total
+FROM food_orders
+GROUP BY item_name
+ORDER BY total DESC;
+
+2️⃣ Year-wise trend
+SELECT item_name, year, SUM(quantity)
+FROM food_orders
+GROUP BY item_name, year;
+3️⃣ Category analysis
+SELECT category, SUM(quantity)
+FROM food_orders
+GROUP BY category;
